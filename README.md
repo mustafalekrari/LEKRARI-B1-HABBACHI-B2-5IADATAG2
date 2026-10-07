@@ -40,7 +40,7 @@ sentiment-app/
 
 ## Membres du binôme
 
-| Rôle | Nom | Identifiant GitHub | Travail de la semaine 1 |
-| --- | --- | --- | --- |
-| Membre A | [Nom 1] | [@login] | |
-| Membre B | [Nom 2] | [@login] | |
+| Rôle | Nom | Identifiant GitHub | Courriel | Travail de la semaine 1 |
+| --- | --- | --- | --- | --- |
+| Membre A | Mustapha LEKRARI | @mustafalekrari | mustafalekrari@gmail.com | Initialisation du dépôt et mise en place de sa structure |
+| Membre B | Yazid HABBACHI | @yazid-cr | yazid.habbachi@gmail.com | Remplissage des trois fiches de cadrage et installation de l'environnement |
