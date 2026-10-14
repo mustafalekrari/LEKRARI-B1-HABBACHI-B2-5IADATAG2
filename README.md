@@ -66,5 +66,5 @@ L'interface permet de classer un avis, d'analyser un CSV contenant une colonne
 
 | Rôle | Nom | Identifiant GitHub | Courriel | Contribution |
 | --- | --- | --- | --- | --- |
-| Membre A | Mustapha LEKRARI | @mustafalekrari | mustafalekrari@gmail.com | Initialisation du dépôt et mise en place de sa structure |
+| Membre A | Mustapha LEKRARI | @mustafalekrari | mustafalekrari@gmail.com | Initialisation du dépôt, structure et fiches de cadrage |
 | Membre B | Yazid HABBACHI | @yazid-cr | yazid.habbachi@gmail.com | TP1 : cadrage et installation ; TP2 et TP3 : modèle, tests et interface |

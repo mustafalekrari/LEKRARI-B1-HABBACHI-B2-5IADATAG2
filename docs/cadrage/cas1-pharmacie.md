@@ -4,11 +4,11 @@
 
 ## Besoin en une phrase (obligatoire)
 
-Signaler les ordonnances auxquelles il manque un champ obligatoire afin d'aider le pharmacien à les vérifier avant leur traitement.
+Détecter automatiquement les ordonnances incomplètes (mentions obligatoires manquantes) avant la délivrance des médicaments.
 
 ## Utilisateur final (obligatoire)
 
-Le pharmacien ou le préparateur en pharmacie consulte les champs signalés et décide de la suite à donner à chaque ordonnance.
+Le pharmacien et les préparateurs au comptoir.
 
 ## Approche retenue (obligatoire)
 
@@ -21,24 +21,24 @@ Cocher une seule case :
 
 ## Justification (obligatoire, citer au moins deux critères de la grille : (a) données étiquetées, (b) vérifiabilité, (c) coût par requête, (d) conséquence d'une erreur)
 
-Les champs requis et les règles de vérification sont définis par les procédures applicables, donc une règle métier explicite est préférable à un modèle qui devinerait. (b) Le pharmacien peut voir précisément quel champ manque et quelle règle s'applique ; (d) une ordonnance signalée à tort ou considérée complète à tort peut avoir des conséquences sur la prise en charge, donc le système ne doit jamais valider ni rejeter seul une ordonnance.
+(a) Aucune ordonnance n'est étiquetée « complète / incomplète » : un modèle ML n'aurait rien sur quoi apprendre. (b) Les mentions obligatoires (prescripteur, signature, date, patient, posologie) sont fixées par la réglementation ; chaque blocage doit être expliqué champ par champ. (d) Une ordonnance validée à tort peut provoquer une erreur de délivrance grave : il faut une logique déterministe et auditable.
 
 ## Données nécessaires et leur origine (obligatoire)
 
-La liste des champs requis vient des procédures validées par la pharmacie et, si nécessaire, des règles applicables. Les essais utilisent uniquement des ordonnances fictives ou synthétiques, sans données de patients réels.
+Liste réglementaire des mentions obligatoires et ordonnances saisies ou scannées dans le logiciel de la pharmacie ; pour le cours, uniquement des ordonnances fictives.
 
 ## Métrique de succès et seuil d'acceptation (obligatoire)
 
-Sur un jeu de cas fictifs vérifiés par un pharmacien, le système doit détecter 100 % des champs obligatoires volontairement manquants et identifier correctement le champ en défaut dans au moins 95 % des cas. Tout échec bloque la mise en service jusqu'à correction et nouvelle vérification.
+Rappel d'au moins 0,99 sur les ordonnances incomplètes et moins de 10 % de fausses alertes, mesurés sur 200 ordonnances fictives.
 
 ## Conséquence d'une erreur et validation humaine prévue (obligatoire)
 
-Un champ manquant non détecté pourrait retarder une vérification ou contribuer à une erreur de traitement ; une alerte injustifiée peut aussi retarder la délivrance. Le pharmacien vérifie chaque ordonnance signalée et garde la décision finale avant toute délivrance.
+Une ordonnance incomplète non détectée peut conduire à une délivrance erronée. Le système se contente de signaler ; le pharmacien valide chaque ordonnance avant la délivrance.
 
 ## Risques éthiques ou de confidentialité (obligatoire)
 
-Une ordonnance contient des données de santé particulièrement sensibles. Le prototype ne doit traiter que des données fictives ou synthétiques ; tout usage réel nécessiterait une validation juridique, des accès restreints, une sécurisation et une minimisation des données.
+Données de santé sensibles (loi 09-08, déclaration CNDP) : traitement en local, aucun envoi vers une API externe, accès restreint et journalisé.
 
 ## Approche écartée et pourquoi (facultatif)
 
-Le machine learning est écarté car la présence de champs connus se vérifie directement avec des règles explicites et un modèle serait moins transparent.
+Machine learning : pas de données étiquetées. Génératif seul : réponses non vérifiables, inacceptable pour une décision réglementaire.
