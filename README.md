@@ -30,17 +30,41 @@ sentiment-app/
 ├── requirements.txt
 ├── .gitignore
 ├── data/            # jeux de données (versionnés par DVC à partir de la semaine 7)
-├── models/          # modèles entraînés (jamais dans Git)
+├── models/          # modèle entraîné (jamais dans Git), métriques versionnées
+├── src/             # génération des données, entraînement, évaluation et prédiction
 ├── app/             # API FastAPI (semaine 3)
-├── ui/              # Streamlit (semaine 5)
-├── tests/           # pytest (semaine 1 : tests d'environnement)
+├── ui/              # interface de démonstration Streamlit
+├── tests/           # pytest (environnement, modèle et interface)
 ├── scripts/         # utilitaires (check_setup, nouveau cas de cadrage)
-└── docs/cadrage/    # fiches de cadrage du TP1
+└── docs/            # cadrage du TP1, analyses des semaines 2 et 3
 ```
+
+## TP2 et TP3 : modèle et démonstration
+
+Depuis la racine du dépôt, avec l'environnement virtuel activé :
+
+```powershell
+python src\make_demo.py
+python src\train.py
+python src\evaluate.py
+streamlit run ui\app.py
+```
+
+Le jeu de démonstration et le modèle sont régénérables et restent hors de Git.
+Seul `models/metrics.json`, la mesure de validation, est versionné. Pour
+entraîner sur le jeu Allociné (téléchargé depuis Hugging Face) :
+
+```powershell
+python src\train.py --allocine
+```
+
+L'interface permet de classer un avis, d'analyser un CSV contenant une colonne
+`review`, puis de télécharger les résultats. Les prédictions incertaines
+(confiance inférieure à 60 %) sont signalées pour une vérification humaine.
 
 ## Membres du binôme
 
-| Rôle | Nom | Identifiant GitHub | Courriel | Travail de la semaine 1 |
+| Rôle | Nom | Identifiant GitHub | Courriel | Contribution |
 | --- | --- | --- | --- | --- |
 | Membre A | Mustapha LEKRARI | @mustafalekrari | mustafalekrari@gmail.com | Initialisation du dépôt et mise en place de sa structure |
-| Membre B | Yazid HABBACHI | @yazid-cr | yazid.habbachi@gmail.com | Remplissage des trois fiches de cadrage et installation de l'environnement |
+| Membre B | Yazid HABBACHI | @yazid-cr | yazid.habbachi@gmail.com | TP1 : cadrage et installation ; TP2 et TP3 : modèle, tests et interface |
