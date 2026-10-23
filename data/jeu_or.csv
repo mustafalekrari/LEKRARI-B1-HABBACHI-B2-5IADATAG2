@@ -1,0 +1,21 @@
+text,attendu,difficulte,erreur_connue
+"Livraison rapide, produit conforme, je recommande.",POSITIVE,,
+"La qualité est excellente et l'installation simple.",POSITIVE,,
+"Très satisfait, service efficace et emballage soigné.",POSITIVE,,
+"Le produit fonctionne parfaitement, très bon achat.",POSITIVE,,
+"Réponse rapide et remboursement sans difficulté.",POSITIVE,,
+"Aucun problème après un mois, je suis ravi.",POSITIVE,,
+"Pas déçu du tout, je recommande cet achat.",POSITIVE,négation,
+"Je pensais être déçu, mais finalement tout fonctionne bien.",POSITIVE,avis mitigé,Le modèle s'appuie sur les termes négatifs avant « mais ».
+"Le colis est arrivé en retard mais le produit est excellent.",POSITIVE,avis mitigé,
+"Le produit est pratique, mais la qualité est mauvaise et je ne recommande pas.",NEGATIVE,avis mitigé,
+"Produit cassé à l'arrivée, vendeur injoignable.",NEGATIVE,,
+"Une expérience décevante, je ne rachèterai pas.",NEGATIVE,,
+"Qualité médiocre, prix trop élevé.",NEGATIVE,,
+"La commande n'est jamais arrivée.",NEGATIVE,négation,
+"Le service client n'a pas répondu et le problème reste entier.",NEGATIVE,négation,Le modèle prédit positif malgré la négation.
+"Excellent emballage, dommage que l'appareil ne fonctionne pas.",NEGATIVE,avis mitigé,
+"Arrivé cassé, bravo le transporteur.",NEGATIVE,ironie,
+"J'adore attendre trois semaines pour un colis perdu.",NEGATIVE,ironie,
+"Bon produit, mais batterie faible et SAV absent.",NEGATIVE,avis mitigé,Le modèle surpondère « bon produit ».
+"La notice est claire, en revanche le produit chauffe et s'éteint.",NEGATIVE,avis mitigé,

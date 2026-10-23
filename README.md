@@ -32,14 +32,14 @@ sentiment-app/
 ├── data/            # jeux de données (versionnés par DVC à partir de la semaine 7)
 ├── models/          # modèle entraîné (jamais dans Git), métriques versionnées
 ├── src/             # génération des données, entraînement, évaluation et prédiction
-├── app/             # API FastAPI (semaine 3)
-├── ui/              # interface de démonstration Streamlit
+├── api/             # API FastAPI (TP3 et TP4)
+├── ui/              # client API et interface Streamlit (TP5)
 ├── tests/           # pytest (environnement, modèle et interface)
 ├── scripts/         # utilitaires (check_setup, nouveau cas de cadrage)
-└── docs/            # cadrage du TP1, analyses des semaines 2 et 3
+└── docs/            # cadrage du TP1 et comptes rendus des TP2 à TP5
 ```
 
-## TP2 et TP3 : modèle et démonstration
+## TP2 et TP3 : modèle et API
 
 Depuis la racine du dépôt, avec l'environnement virtuel activé :
 
@@ -47,7 +47,6 @@ Depuis la racine du dépôt, avec l'environnement virtuel activé :
 python src\make_demo.py
 python src\train.py
 python src\evaluate.py
-streamlit run ui\app.py
 ```
 
 Le jeu de démonstration et le modèle sont régénérables et restent hors de Git.
@@ -58,9 +57,37 @@ entraîner sur le jeu Allociné (téléchargé depuis Hugging Face) :
 python src\train.py --allocine
 ```
 
-L'interface permet de classer un avis, d'analyser un CSV contenant une colonne
-`review`, puis de télécharger les résultats. Les prédictions incertaines
-(confiance inférieure à 60 %) sont signalées pour une vérification humaine.
+L'API se lance avec `uvicorn api.main:app --reload`; elle expose `/health`,
+`/predict` et la documentation `/docs`.
+
+## TP4 et TP5 : qualité et interface
+
+Installez les outils de développement puis contrôlez le contrat, la couverture,
+le typage et le style :
+
+```powershell
+pip install -r requirements-dev.txt
+python -m pytest -q --cov=api --cov-report=term-missing --cov-fail-under=95
+ruff check .
+mypy api
+pre-commit install
+```
+
+Le seuil d'abstention de 60 % renvoie `INDETERMINE` quand le modèle hésite.
+Le jeu d'or distinct des données d'entraînement est dans `data/jeu_or.csv`;
+les scripts `src/courbe_seuil.py` et `src/bilan_jeu_or.py` mesurent le compromis
+et les erreurs connues.
+
+Pour démarrer l'application, ouvrez deux terminaux :
+
+```powershell
+uvicorn api.main:app --reload
+streamlit run ui/app.py
+```
+
+L'interface appelle l'API, permet de classer un avis ou un CSV contenant une
+colonne `text`, affiche le verdict, la confiance et le résumé, et télécharge
+les résultats. L'adresse API peut être définie via `SENTIMENT_API_URL`.
 
 ## Membres du binôme
 

@@ -12,13 +12,13 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.train import load_allocine, load_demo, validate_dataset
-
 MODEL_PATH = ROOT / "models" / "sentiment.joblib"
 
 
 def evaluate(frame: pd.DataFrame, source: str) -> None:
     import joblib
+
+    from src.train import validate_dataset
 
     validate_dataset(frame)
     if not MODEL_PATH.is_file():
@@ -56,6 +56,8 @@ def evaluate(frame: pd.DataFrame, source: str) -> None:
 
 def main() -> None:
     import argparse
+
+    from src.train import load_allocine, load_demo
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--allocine", action="store_true")
