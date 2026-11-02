@@ -1308,16 +1308,19 @@ git push origin v0.6.0
 **Obtenu** :
 
 ```
-À compléter
+Run GitHub Actions no 12, « Semaine 6 : paquet installable, version 0.6.0 » :
+succès le 2 novembre 2026. Le job `quality-and-tests` et toutes ses étapes
+sont verts, y compris « Roue installée hors du dépôt (TP6) ». L'étiquette
+annotée `v0.6.0` est publiée.
 ```
 
-- [ ] Conforme
+- [x] Conforme
 
-**Commentaire** :
+**Commentaire** : la roue a été construite, installée dans un environnement
+temporaire hors du dépôt, puis testée avec le modèle fourni par
+`SENTIMENT_MODELE`.
 
-> À compléter.
-
-![T41](captures/tp6-t41-actions.png)
+![T41 : CI GitHub verte](captures/tp6-t41-actions.png)
 
 ### Membre B, après le TP6
 
@@ -1335,12 +1338,15 @@ sentiment --version
 **Obtenu** :
 
 ```
-À compléter
+Dans une copie propre de la version publiée, `pip install -e .` réussit.
+Après entraînement local du modèle ignoré par Git (`python src/train.py`),
+`python -m pytest -q` affiche `109 passed` et
+`sentiment --version` affiche `sentiment-app 0.6.0`.
 ```
 
-- [ ] Conforme
+- [x] Conforme
 
-![TP6 : poste du membre B](captures/tp6-membre-b.png)
+![TP6 : vérifications du poste du membre B](captures/tp6-membre-b.png)
 
 > Les commandes de ce TP, leurs notions préalables et les points d'attention (ordre de T36, paquet `build`) sont expliqués dans l'**annexe H**, à la fin de ce journal.
 
@@ -1365,7 +1371,7 @@ Une ligne par blocage : le message exact, ce qui le provoquait, ce qui l'a régl
 | TP3 |  |  |
 | TP4 |  |  |
 | TP5 |  |  |
-| TP6 | Kit TP6, déplacement de predict.py dans le paquet, API branchée sur le paquet, commande `sentiment`, roue, version 0.6.0 | Vérification sur son poste : `pip install -e .`, tests, `sentiment --version` |
+| TP6 | Kit TP6, déplacement de `predict.py` dans le paquet, API branchée sur le paquet, commande `sentiment`, roue et version 0.6.0 | Mise à jour avec `git pull`, installation éditable, entraînement local du modèle absent de Git, 109 tests réussis, contrôle de version et captures du poste membre B |
 
 ## Le bilan
 
