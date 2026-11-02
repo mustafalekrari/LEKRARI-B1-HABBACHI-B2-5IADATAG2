@@ -1,9 +1,10 @@
-"""Adaptateur typé entre le modèle TP2 et le contrat de l'API."""
+"""Adaptateur typé entre le modèle (sentiment_app.predict) et le contrat de l'API."""
 from __future__ import annotations
 
 from typing import Callable, Literal, TypedDict
 
-from src.predict import Prediction, load_model, predict
+from sentiment_app.predict import Prediction, predict
+from sentiment_app.predict import load_model as charger_modele
 
 ApiLabel = Literal["POSITIVE", "NEGATIVE", "INDETERMINE"]
 
@@ -43,5 +44,10 @@ SEUIL_ABSTENTION = 0.60
 
 
 def load_classifier() -> SentimentClassifier:
-    load_model()
+    """Charge le modèle (FileNotFoundError s'il manque) et renvoie le classifieur de l'API."""
+    charger_modele()
     return SentimentClassifier(abstention_threshold=SEUIL_ABSTENTION)
+
+
+# Nom utilisé par la commande « sentiment predict » (sentiment_app/cli.py)
+load_model = load_classifier

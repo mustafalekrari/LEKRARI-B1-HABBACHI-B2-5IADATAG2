@@ -1,60 +1,15 @@
-"""Chargement et prédiction avec le modèle entraîné."""
-from __future__ import annotations
+"""Compatibilité (TP6) : le code de prédiction vit désormais dans sentiment_app/predict.py.
 
-from functools import lru_cache
+Ce fichier garde valides « python src/predict.py "texte" » et « import predict » (tests, scripts).
+À l'import, il se remplace par le vrai module : les deux noms désignent alors le même objet,
+si bien qu'un test qui modifie predict.MODELE modifie bien celui que l'API utilise.
+"""
+import sys
 from pathlib import Path
-from typing import Literal, TypedDict
 
-import joblib
-from sklearn.pipeline import Pipeline
-
-ROOT = Path(__file__).resolve().parents[1]
-MODEL_PATH = ROOT / "models" / "sentiment.joblib"
-SentimentLabel = Literal["negative", "positive"]
-
-
-class Prediction(TypedDict):
-    label: SentimentLabel
-    score: float
-
-
-@lru_cache(maxsize=1)
-def load_model() -> Pipeline:
-    if not MODEL_PATH.is_file():
-        raise FileNotFoundError(
-            f"Modèle absent ({MODEL_PATH.relative_to(ROOT)}). "
-            "Lancez d'abord python src/train.py."
-        )
-    model = joblib.load(MODEL_PATH)
-    if not isinstance(model, Pipeline):
-        raise TypeError("Le fichier du modèle ne contient pas un pipeline valide.")
-    return model
-
-
-def predict(text: str) -> Prediction:
-    if not isinstance(text, str) or not text.strip():
-        raise ValueError("Le texte à classer ne peut pas être vide.")
-    model = load_model()
-    probabilities = model.predict_proba([text])[0]
-    classes = model.classes_
-    best_index = int(probabilities.argmax())
-    labels: dict[str, SentimentLabel] = {
-        "negative": "negative",
-        "positive": "positive",
-    }
-    label = labels.get(str(classes[best_index]))
-    if label is None:
-        raise ValueError("Le modèle contient une étiquette inconnue.")
-    return {
-        "label": label,
-        "score": float(probabilities[best_index]),
-    }
-
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # la racine : sentiment_app, même sans installation
+from sentiment_app import predict as _module  # noqa: E402
 
 if __name__ == "__main__":
-    import argparse
-
-    cli = argparse.ArgumentParser(description="Classer un avis avec le modèle entraîné.")
-    cli.add_argument("text", help="avis à classer")
-    args = cli.parse_args()
-    print(predict(args.text))
+    raise SystemExit(_module.main())
+sys.modules[__name__] = _module

@@ -20,7 +20,7 @@ def charger_predicteur() -> Predictor:
         raise FileNotFoundError(
             "models/sentiment.joblib absent : lancez d'abord python src/train.py"
         )
-    from src.predict import predict
+    from sentiment_app.predict import predict
 
     return predict
 

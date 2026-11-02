@@ -8,7 +8,7 @@ from hypothesis import strategies as st
 
 from api.main import app
 from api.model import SentimentClassifier
-from src.predict import Prediction
+from sentiment_app.predict import Prediction
 
 
 def predictor_positive(_: str) -> Prediction:
