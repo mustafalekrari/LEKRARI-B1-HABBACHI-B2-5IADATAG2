@@ -1,0 +1,8 @@
+name: sentiment-app
+
+entry_points:
+  train:
+    parameters:
+      ngram_max: {type: int, default: 2}
+      min_df: {type: int, default: 2}
+    command: "python src/train.py --ngram-max {ngram_max} --min-df {min_df}"

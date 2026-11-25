@@ -14,6 +14,7 @@ models/*
 !models/.gitkeep
 !models/metrics.json
 data/*
+!data/*.dvc
 !data/.gitkeep
 !data/sample_reviews.csv
 !data/jeu_or.csv

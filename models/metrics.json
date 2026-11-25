@@ -1,16 +1,8 @@
 {
-  "source": "demo",
-  "dataset_size": 290,
-  "train_size": 232,
-  "test_size": 58,
-  "class_counts": {
-    "negative": 145,
-    "positive": 145
-  },
-  "random_state": 42,
-  "model": "TfidfVectorizer(ngram_range=(1, 2), min_df=2) + LogisticRegression(C=0.5)",
-  "vocabulary_size": 434,
-  "f1_macro": 0.879,
-  "acceptance_threshold": 0.85,
-  "accepted": true
+  "f1_macro": 0.8964,
+  "acceptance_threshold": 0.8,
+  "accepted": true,
+  "ngram_max": 2,
+  "min_df": 2,
+  "seed": 42
 }
