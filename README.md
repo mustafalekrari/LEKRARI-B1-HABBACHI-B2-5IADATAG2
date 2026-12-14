@@ -82,12 +82,15 @@ Pour démarrer l'application, ouvrez deux terminaux :
 
 ```powershell
 uvicorn api.main:app --reload
-streamlit run ui/app.py
+cd app
+npm install
+npm run dev
 ```
 
-L'interface appelle l'API, permet de classer un avis ou un CSV contenant une
-colonne `text`, affiche le verdict, la confiance et le résumé, et télécharge
-les résultats. L'adresse API peut être définie via `SENTIMENT_API_URL`.
+L'interface React/Vite appelle l'API sur `http://127.0.0.1:8000`, permet de
+classer un avis ou un CSV contenant une colonne `text`, affiche le verdict,
+la confiance et le résumé, puis télécharge les résultats. L'adresse API peut
+être définie via `VITE_API_URL` dans l'environnement React.
 
 ## Membres du binôme
 
