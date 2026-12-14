@@ -20,7 +20,7 @@ jobs:
       - name: Prepare and train the model
         run: |
           . .venv/bin/activate
-          python src/prepare.py data/sample_reviews.csv
+          python src/prepare.py tests/fixtures/training_reviews.csv
           python src/train.py
       - name: Ruff
         run: . .venv/bin/activate && ruff check .

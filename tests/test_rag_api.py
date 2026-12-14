@@ -1,7 +1,6 @@
 import sys
 from types import ModuleType, SimpleNamespace
 
-import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
@@ -170,9 +169,9 @@ def test_missing_embedding_model_returns_setup_error(monkeypatch):
 
 
 def test_standalone_rag_application_lifespan(monkeypatch):
-    pytest.importorskip("openai")
-    pytest.importorskip("chromadb")
-    pytest.importorskip("sentence_transformers")
+    module = ModuleType("rag.generate")
+    module.RagPipeline = FakeRag
+    monkeypatch.setitem(sys.modules, "rag.generate", module)
     from api import rag_main
 
     monkeypatch.setattr(rag_main, "RagPipeline", FakeRag)

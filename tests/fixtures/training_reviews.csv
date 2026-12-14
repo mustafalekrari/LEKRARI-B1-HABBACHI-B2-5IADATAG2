@@ -1,0 +1,291 @@
+review,label
+La livraison est rapide et le produit est excellent. Référence 000.,positive
+Produit cassé à l'arrivée et aucune réponse du service client.,negative
+"Très bonne qualité, je recommande cet achat. Référence 001.",positive
+"Très mauvaise qualité, je déconseille cet achat. Référence 001.",negative
+Le service est impeccable et l'équipe est très aimable. Référence 002.,positive
+Le service est décevant et l'équipe est injoignable. Référence 002.,negative
+"Produit conforme, pratique et facile à utiliser. Référence 003.",positive
+"Produit non conforme, compliqué et impossible à utiliser. Référence 003.",negative
+"Une excellente expérience, tout fonctionne parfaitement. Référence 004.",positive
+"Une expérience pénible, rien ne fonctionne correctement. Référence 004.",negative
+Le rapport qualité prix est remarquable. Référence 005.,positive
+Le rapport qualité prix est vraiment mauvais. Référence 005.,negative
+Emballage soigné et livraison dans les délais. Référence 006.,positive
+Emballage abîmé et livraison hors délai. Référence 006.,negative
+"Application simple, utile et agréable au quotidien. Référence 007.",positive
+"Application instable, inutile et désagréable au quotidien. Référence 007.",negative
+"Je suis satisfait, le résultat dépasse mes attentes. Référence 008.",positive
+"Je suis déçu, le résultat est bien en dessous des attentes. Référence 008.",negative
+"Produit fiable, efficace et parfaitement fini. Référence 009.",positive
+"Produit peu fiable, inefficace et mal fini. Référence 009.",negative
+La livraison est rapide et le produit est excellent. Référence 010.,positive
+La livraison est en retard et le produit est cassé. Référence 010.,negative
+"Très bonne qualité, je recommande cet achat. Référence 011.",positive
+"Très mauvaise qualité, je déconseille cet achat. Référence 011.",negative
+Le service est impeccable et l'équipe est très aimable. Référence 012.,positive
+Le service est décevant et l'équipe est injoignable. Référence 012.,negative
+"Produit conforme, pratique et facile à utiliser. Référence 013.",positive
+"Produit non conforme, compliqué et impossible à utiliser. Référence 013.",negative
+"Une excellente expérience, tout fonctionne parfaitement. Référence 014.",positive
+"Une expérience pénible, rien ne fonctionne correctement. Référence 014.",negative
+Le rapport qualité prix est remarquable. Référence 015.,positive
+Le rapport qualité prix est vraiment mauvais. Référence 015.,negative
+Emballage soigné et livraison dans les délais. Référence 016.,positive
+Emballage abîmé et livraison hors délai. Référence 016.,negative
+"Application simple, utile et agréable au quotidien. Référence 017.",positive
+"Application instable, inutile et désagréable au quotidien. Référence 017.",negative
+"Je suis satisfait, le résultat dépasse mes attentes. Référence 018.",positive
+"Je suis déçu, le résultat est bien en dessous des attentes. Référence 018.",negative
+"Produit fiable, efficace et parfaitement fini. Référence 019.",positive
+"Produit peu fiable, inefficace et mal fini. Référence 019.",negative
+La livraison est rapide et le produit est excellent. Référence 020.,positive
+La livraison est en retard et le produit est cassé. Référence 020.,negative
+"Très bonne qualité, je recommande cet achat. Référence 021.",positive
+"Très mauvaise qualité, je déconseille cet achat. Référence 021.",negative
+Le service est impeccable et l'équipe est très aimable. Référence 022.,positive
+Le service est décevant et l'équipe est injoignable. Référence 022.,negative
+"Produit conforme, pratique et facile à utiliser. Référence 023.",positive
+"Produit non conforme, compliqué et impossible à utiliser. Référence 023.",negative
+"Une excellente expérience, tout fonctionne parfaitement. Référence 024.",positive
+"Une expérience pénible, rien ne fonctionne correctement. Référence 024.",negative
+Le rapport qualité prix est remarquable. Référence 025.,positive
+Le rapport qualité prix est vraiment mauvais. Référence 025.,negative
+Emballage soigné et livraison dans les délais. Référence 026.,positive
+Emballage abîmé et livraison hors délai. Référence 026.,negative
+"Application simple, utile et agréable au quotidien. Référence 027.",positive
+"Application instable, inutile et désagréable au quotidien. Référence 027.",negative
+"Je suis satisfait, le résultat dépasse mes attentes. Référence 028.",positive
+"Je suis déçu, le résultat est bien en dessous des attentes. Référence 028.",negative
+"Produit fiable, efficace et parfaitement fini. Référence 029.",positive
+"Produit peu fiable, inefficace et mal fini. Référence 029.",negative
+La livraison est rapide et le produit est excellent. Référence 030.,positive
+La livraison est en retard et le produit est cassé. Référence 030.,negative
+"Très bonne qualité, je recommande cet achat. Référence 031.",positive
+"Très mauvaise qualité, je déconseille cet achat. Référence 031.",negative
+Le service est impeccable et l'équipe est très aimable. Référence 032.,positive
+Le service est décevant et l'équipe est injoignable. Référence 032.,negative
+"Produit conforme, pratique et facile à utiliser. Référence 033.",positive
+"Produit non conforme, compliqué et impossible à utiliser. Référence 033.",negative
+"Une excellente expérience, tout fonctionne parfaitement. Référence 034.",positive
+"Une expérience pénible, rien ne fonctionne correctement. Référence 034.",negative
+Le rapport qualité prix est remarquable. Référence 035.,positive
+Le rapport qualité prix est vraiment mauvais. Référence 035.,negative
+Emballage soigné et livraison dans les délais. Référence 036.,positive
+Emballage abîmé et livraison hors délai. Référence 036.,negative
+"Application simple, utile et agréable au quotidien. Référence 037.",positive
+"Application instable, inutile et désagréable au quotidien. Référence 037.",negative
+"Je suis satisfait, le résultat dépasse mes attentes. Référence 038.",positive
+"Je suis déçu, le résultat est bien en dessous des attentes. Référence 038.",negative
+"Produit fiable, efficace et parfaitement fini. Référence 039.",positive
+"Produit peu fiable, inefficace et mal fini. Référence 039.",negative
+La livraison est rapide et le produit est excellent. Référence 040.,positive
+La livraison est en retard et le produit est cassé. Référence 040.,negative
+"Très bonne qualité, je recommande cet achat. Référence 041.",positive
+"Très mauvaise qualité, je déconseille cet achat. Référence 041.",negative
+Le service est impeccable et l'équipe est très aimable. Référence 042.,positive
+Le service est décevant et l'équipe est injoignable. Référence 042.,negative
+"Produit conforme, pratique et facile à utiliser. Référence 043.",positive
+"Produit non conforme, compliqué et impossible à utiliser. Référence 043.",negative
+"Une excellente expérience, tout fonctionne parfaitement. Référence 044.",positive
+"Une expérience pénible, rien ne fonctionne correctement. Référence 044.",negative
+Le rapport qualité prix est remarquable. Référence 045.,positive
+Le rapport qualité prix est vraiment mauvais. Référence 045.,negative
+Emballage soigné et livraison dans les délais. Référence 046.,positive
+Emballage abîmé et livraison hors délai. Référence 046.,negative
+"Application simple, utile et agréable au quotidien. Référence 047.",positive
+"Application instable, inutile et désagréable au quotidien. Référence 047.",negative
+"Je suis satisfait, le résultat dépasse mes attentes. Référence 048.",positive
+"Je suis déçu, le résultat est bien en dessous des attentes. Référence 048.",negative
+"Produit fiable, efficace et parfaitement fini. Référence 049.",positive
+"Produit peu fiable, inefficace et mal fini. Référence 049.",negative
+La livraison est rapide et le produit est excellent. Référence 050.,positive
+La livraison est en retard et le produit est cassé. Référence 050.,negative
+"Très bonne qualité, je recommande cet achat. Référence 051.",positive
+"Très mauvaise qualité, je déconseille cet achat. Référence 051.",negative
+Le service est impeccable et l'équipe est très aimable. Référence 052.,positive
+Le service est décevant et l'équipe est injoignable. Référence 052.,negative
+"Produit conforme, pratique et facile à utiliser. Référence 053.",positive
+"Produit non conforme, compliqué et impossible à utiliser. Référence 053.",negative
+"Une excellente expérience, tout fonctionne parfaitement. Référence 054.",positive
+"Une expérience pénible, rien ne fonctionne correctement. Référence 054.",negative
+Le rapport qualité prix est remarquable. Référence 055.,positive
+Le rapport qualité prix est vraiment mauvais. Référence 055.,negative
+Emballage soigné et livraison dans les délais. Référence 056.,positive
+Emballage abîmé et livraison hors délai. Référence 056.,negative
+"Application simple, utile et agréable au quotidien. Référence 057.",positive
+"Application instable, inutile et désagréable au quotidien. Référence 057.",negative
+"Je suis satisfait, le résultat dépasse mes attentes. Référence 058.",positive
+"Je suis déçu, le résultat est bien en dessous des attentes. Référence 058.",negative
+"Produit fiable, efficace et parfaitement fini. Référence 059.",positive
+"Produit peu fiable, inefficace et mal fini. Référence 059.",negative
+La livraison est rapide et le produit est excellent. Référence 060.,positive
+La livraison est en retard et le produit est cassé. Référence 060.,negative
+"Très bonne qualité, je recommande cet achat. Référence 061.",positive
+"Très mauvaise qualité, je déconseille cet achat. Référence 061.",negative
+Le service est impeccable et l'équipe est très aimable. Référence 062.,positive
+Le service est décevant et l'équipe est injoignable. Référence 062.,negative
+"Produit conforme, pratique et facile à utiliser. Référence 063.",positive
+"Produit non conforme, compliqué et impossible à utiliser. Référence 063.",negative
+"Une excellente expérience, tout fonctionne parfaitement. Référence 064.",positive
+"Une expérience pénible, rien ne fonctionne correctement. Référence 064.",negative
+Le rapport qualité prix est remarquable. Référence 065.,positive
+Le rapport qualité prix est vraiment mauvais. Référence 065.,negative
+Emballage soigné et livraison dans les délais. Référence 066.,positive
+Emballage abîmé et livraison hors délai. Référence 066.,negative
+"Application simple, utile et agréable au quotidien. Référence 067.",positive
+"Application instable, inutile et désagréable au quotidien. Référence 067.",negative
+"Je suis satisfait, le résultat dépasse mes attentes. Référence 068.",positive
+"Je suis déçu, le résultat est bien en dessous des attentes. Référence 068.",negative
+"Produit fiable, efficace et parfaitement fini. Référence 069.",positive
+"Produit peu fiable, inefficace et mal fini. Référence 069.",negative
+La livraison est rapide et le produit est excellent. Référence 070.,positive
+La livraison est en retard et le produit est cassé. Référence 070.,negative
+"Très bonne qualité, je recommande cet achat. Référence 071.",positive
+"Très mauvaise qualité, je déconseille cet achat. Référence 071.",negative
+Le service est impeccable et l'équipe est très aimable. Référence 072.,positive
+Le service est décevant et l'équipe est injoignable. Référence 072.,negative
+"Produit conforme, pratique et facile à utiliser. Référence 073.",positive
+"Produit non conforme, compliqué et impossible à utiliser. Référence 073.",negative
+"Une excellente expérience, tout fonctionne parfaitement. Référence 074.",positive
+"Une expérience pénible, rien ne fonctionne correctement. Référence 074.",negative
+Le rapport qualité prix est remarquable. Référence 075.,positive
+Le rapport qualité prix est vraiment mauvais. Référence 075.,negative
+Emballage soigné et livraison dans les délais. Référence 076.,positive
+Emballage abîmé et livraison hors délai. Référence 076.,negative
+"Application simple, utile et agréable au quotidien. Référence 077.",positive
+"Application instable, inutile et désagréable au quotidien. Référence 077.",negative
+"Je suis satisfait, le résultat dépasse mes attentes. Référence 078.",positive
+"Je suis déçu, le résultat est bien en dessous des attentes. Référence 078.",negative
+"Produit fiable, efficace et parfaitement fini. Référence 079.",positive
+"Produit peu fiable, inefficace et mal fini. Référence 079.",negative
+"La livraison est rapide et le produit est excellent. Mais finalement produit non conforme, compliqué et impossible à utiliser.",negative
+"La livraison est en retard et le produit est cassé. Mais finalement produit conforme, pratique et facile à utiliser.",positive
+"Très bonne qualité, je recommande cet achat. Mais finalement une expérience pénible, rien ne fonctionne correctement.",negative
+"Très mauvaise qualité, je déconseille cet achat. Mais finalement une excellente expérience, tout fonctionne parfaitement.",positive
+Le service est impeccable et l'équipe est très aimable. Mais finalement le rapport qualité prix est vraiment mauvais.,negative
+Le service est décevant et l'équipe est injoignable. Mais finalement le rapport qualité prix est remarquable.,positive
+"Produit conforme, pratique et facile à utiliser. Mais finalement emballage abîmé et livraison hors délai.",negative
+"Produit non conforme, compliqué et impossible à utiliser. Mais finalement emballage soigné et livraison dans les délais.",positive
+"Une excellente expérience, tout fonctionne parfaitement. Mais finalement application instable, inutile et désagréable au quotidien.",negative
+"Une expérience pénible, rien ne fonctionne correctement. Mais finalement application simple, utile et agréable au quotidien.",positive
+"Le rapport qualité prix est remarquable. Mais finalement je suis déçu, le résultat est bien en dessous des attentes.",negative
+"Le rapport qualité prix est vraiment mauvais. Mais finalement je suis satisfait, le résultat dépasse mes attentes.",positive
+"Emballage soigné et livraison dans les délais. Mais finalement produit peu fiable, inefficace et mal fini.",negative
+"Emballage abîmé et livraison hors délai. Mais finalement produit fiable, efficace et parfaitement fini.",positive
+"Application simple, utile et agréable au quotidien. Mais finalement la livraison est en retard et le produit est cassé.",negative
+"Application instable, inutile et désagréable au quotidien. Mais finalement la livraison est rapide et le produit est excellent.",positive
+"Je suis satisfait, le résultat dépasse mes attentes. Mais finalement très mauvaise qualité, je déconseille cet achat.",negative
+"Je suis déçu, le résultat est bien en dessous des attentes. Mais finalement très bonne qualité, je recommande cet achat.",positive
+"Produit fiable, efficace et parfaitement fini. Mais finalement le service est décevant et l'équipe est injoignable.",negative
+"Produit peu fiable, inefficace et mal fini. Mais finalement le service est impeccable et l'équipe est très aimable.",positive
+"La livraison est rapide et le produit est excellent. Mais finalement produit non conforme, compliqué et impossible à utiliser.",negative
+"La livraison est en retard et le produit est cassé. Mais finalement produit conforme, pratique et facile à utiliser.",positive
+"Très bonne qualité, je recommande cet achat. Mais finalement une expérience pénible, rien ne fonctionne correctement.",negative
+"Très mauvaise qualité, je déconseille cet achat. Mais finalement une excellente expérience, tout fonctionne parfaitement.",positive
+Le service est impeccable et l'équipe est très aimable. Mais finalement le rapport qualité prix est vraiment mauvais.,negative
+Le service est décevant et l'équipe est injoignable. Mais finalement le rapport qualité prix est remarquable.,positive
+"Produit conforme, pratique et facile à utiliser. Mais finalement emballage abîmé et livraison hors délai.",negative
+"Produit non conforme, compliqué et impossible à utiliser. Mais finalement emballage soigné et livraison dans les délais.",positive
+"Une excellente expérience, tout fonctionne parfaitement. Mais finalement application instable, inutile et désagréable au quotidien.",negative
+"Une expérience pénible, rien ne fonctionne correctement. Mais finalement application simple, utile et agréable au quotidien.",positive
+"Le rapport qualité prix est remarquable. Mais finalement je suis déçu, le résultat est bien en dessous des attentes.",negative
+"Le rapport qualité prix est vraiment mauvais. Mais finalement je suis satisfait, le résultat dépasse mes attentes.",positive
+"Emballage soigné et livraison dans les délais. Mais finalement produit peu fiable, inefficace et mal fini.",negative
+"Emballage abîmé et livraison hors délai. Mais finalement produit fiable, efficace et parfaitement fini.",positive
+"Application simple, utile et agréable au quotidien. Mais finalement la livraison est en retard et le produit est cassé.",negative
+"Application instable, inutile et désagréable au quotidien. Mais finalement la livraison est rapide et le produit est excellent.",positive
+"Je suis satisfait, le résultat dépasse mes attentes. Mais finalement très mauvaise qualité, je déconseille cet achat.",negative
+"Je suis déçu, le résultat est bien en dessous des attentes. Mais finalement très bonne qualité, je recommande cet achat.",positive
+"Produit fiable, efficace et parfaitement fini. Mais finalement le service est décevant et l'équipe est injoignable.",negative
+"Produit peu fiable, inefficace et mal fini. Mais finalement le service est impeccable et l'équipe est très aimable.",positive
+"La livraison est rapide et le produit est excellent. Mais finalement produit non conforme, compliqué et impossible à utiliser. Au final, je reste satisfait.",positive
+"La livraison est en retard et le produit est cassé. Mais finalement produit conforme, pratique et facile à utiliser. Au final, je reste déçu.",negative
+"Très bonne qualité, je recommande cet achat. Mais finalement une expérience pénible, rien ne fonctionne correctement. Au final, je reste satisfait.",positive
+"Très mauvaise qualité, je déconseille cet achat. Mais finalement une excellente expérience, tout fonctionne parfaitement. Au final, je reste déçu.",negative
+"Le service est impeccable et l'équipe est très aimable. Mais finalement le rapport qualité prix est vraiment mauvais. Au final, je reste satisfait.",positive
+"Le service est décevant et l'équipe est injoignable. Mais finalement le rapport qualité prix est remarquable. Au final, je reste déçu.",negative
+"Produit conforme, pratique et facile à utiliser. Mais finalement emballage abîmé et livraison hors délai. Au final, je reste satisfait.",positive
+"Produit non conforme, compliqué et impossible à utiliser. Mais finalement emballage soigné et livraison dans les délais. Au final, je reste déçu.",negative
+"Une excellente expérience, tout fonctionne parfaitement. Mais finalement application instable, inutile et désagréable au quotidien. Au final, je reste satisfait.",positive
+"Une expérience pénible, rien ne fonctionne correctement. Mais finalement application simple, utile et agréable au quotidien. Au final, je reste déçu.",negative
+"Le rapport qualité prix est remarquable. Mais finalement je suis déçu, le résultat est bien en dessous des attentes. Au final, je reste satisfait.",positive
+"Le rapport qualité prix est vraiment mauvais. Mais finalement je suis satisfait, le résultat dépasse mes attentes. Au final, je reste déçu.",negative
+"Emballage soigné et livraison dans les délais. Mais finalement produit peu fiable, inefficace et mal fini. Au final, je reste satisfait.",positive
+"Emballage abîmé et livraison hors délai. Mais finalement produit fiable, efficace et parfaitement fini. Au final, je reste déçu.",negative
+"Application simple, utile et agréable au quotidien. Mais finalement la livraison est en retard et le produit est cassé. Au final, je reste satisfait.",positive
+"Application instable, inutile et désagréable au quotidien. Mais finalement la livraison est rapide et le produit est excellent. Au final, je reste déçu.",negative
+"Je suis satisfait, le résultat dépasse mes attentes. Mais finalement très mauvaise qualité, je déconseille cet achat. Au final, je reste satisfait.",positive
+"Je suis déçu, le résultat est bien en dessous des attentes. Mais finalement très bonne qualité, je recommande cet achat. Au final, je reste déçu.",negative
+"Produit fiable, efficace et parfaitement fini. Mais finalement le service est décevant et l'équipe est injoignable. Au final, je reste satisfait.",positive
+"Produit peu fiable, inefficace et mal fini. Mais finalement le service est impeccable et l'équipe est très aimable. Au final, je reste déçu.",negative
+"La livraison est rapide et le produit est excellent. Mais finalement produit non conforme, compliqué et impossible à utiliser. Au final, je reste satisfait.",positive
+"La livraison est en retard et le produit est cassé. Mais finalement produit conforme, pratique et facile à utiliser. Au final, je reste déçu.",negative
+"Très bonne qualité, je recommande cet achat. Mais finalement une expérience pénible, rien ne fonctionne correctement. Au final, je reste satisfait.",positive
+"Très mauvaise qualité, je déconseille cet achat. Mais finalement une excellente expérience, tout fonctionne parfaitement. Au final, je reste déçu.",negative
+"Le service est impeccable et l'équipe est très aimable. Mais finalement le rapport qualité prix est vraiment mauvais. Au final, je reste satisfait.",positive
+"Le service est décevant et l'équipe est injoignable. Mais finalement le rapport qualité prix est remarquable. Au final, je reste déçu.",negative
+"Produit conforme, pratique et facile à utiliser. Mais finalement emballage abîmé et livraison hors délai. Au final, je reste satisfait.",positive
+"Produit non conforme, compliqué et impossible à utiliser. Mais finalement emballage soigné et livraison dans les délais. Au final, je reste déçu.",negative
+"Une excellente expérience, tout fonctionne parfaitement. Mais finalement application instable, inutile et désagréable au quotidien. Au final, je reste satisfait.",positive
+"Une expérience pénible, rien ne fonctionne correctement. Mais finalement application simple, utile et agréable au quotidien. Au final, je reste déçu.",negative
+"Le rapport qualité prix est remarquable. Mais finalement je suis déçu, le résultat est bien en dessous des attentes. Au final, je reste satisfait.",positive
+"Le rapport qualité prix est vraiment mauvais. Mais finalement je suis satisfait, le résultat dépasse mes attentes. Au final, je reste déçu.",negative
+"Emballage soigné et livraison dans les délais. Mais finalement produit peu fiable, inefficace et mal fini. Au final, je reste satisfait.",positive
+"Emballage abîmé et livraison hors délai. Mais finalement produit fiable, efficace et parfaitement fini. Au final, je reste déçu.",negative
+"Application simple, utile et agréable au quotidien. Mais finalement la livraison est en retard et le produit est cassé. Au final, je reste satisfait.",positive
+"Application instable, inutile et désagréable au quotidien. Mais finalement la livraison est rapide et le produit est excellent. Au final, je reste déçu.",negative
+"Je suis satisfait, le résultat dépasse mes attentes. Mais finalement très mauvaise qualité, je déconseille cet achat. Au final, je reste satisfait.",positive
+"Je suis déçu, le résultat est bien en dessous des attentes. Mais finalement très bonne qualité, je recommande cet achat. Au final, je reste déçu.",negative
+"Produit fiable, efficace et parfaitement fini. Mais finalement le service est décevant et l'équipe est injoignable. Au final, je reste satisfait.",positive
+"Produit peu fiable, inefficace et mal fini. Mais finalement le service est impeccable et l'équipe est très aimable. Au final, je reste déçu.",negative
+"La livraison est rapide et le produit est excellent. Mais finalement produit non conforme, compliqué et impossible à utiliser. Au final, je reste satisfait.",positive
+"La livraison est en retard et le produit est cassé. Mais finalement produit conforme, pratique et facile à utiliser. Au final, je reste déçu.",negative
+"Très bonne qualité, je recommande cet achat. Mais finalement une expérience pénible, rien ne fonctionne correctement. Au final, je reste satisfait.",positive
+"Très mauvaise qualité, je déconseille cet achat. Mais finalement une excellente expérience, tout fonctionne parfaitement. Au final, je reste déçu.",negative
+"Le service est impeccable et l'équipe est très aimable. Mais finalement le rapport qualité prix est vraiment mauvais. Au final, je reste satisfait.",positive
+"Le service est décevant et l'équipe est injoignable. Mais finalement le rapport qualité prix est remarquable. Au final, je reste déçu.",negative
+"Produit conforme, pratique et facile à utiliser. Mais finalement emballage abîmé et livraison hors délai. Au final, je reste satisfait.",positive
+"Produit non conforme, compliqué et impossible à utiliser. Mais finalement emballage soigné et livraison dans les délais. Au final, je reste déçu.",negative
+"Une excellente expérience, tout fonctionne parfaitement. Mais finalement application instable, inutile et désagréable au quotidien. Au final, je reste satisfait.",positive
+"Une expérience pénible, rien ne fonctionne correctement. Mais finalement application simple, utile et agréable au quotidien. Au final, je reste déçu.",negative
+"Le rapport qualité prix est remarquable. Mais finalement je suis déçu, le résultat est bien en dessous des attentes. Au final, je reste satisfait.",positive
+"Le rapport qualité prix est vraiment mauvais. Mais finalement je suis satisfait, le résultat dépasse mes attentes. Au final, je reste déçu.",negative
+"Emballage soigné et livraison dans les délais. Mais finalement produit peu fiable, inefficace et mal fini. Au final, je reste satisfait.",positive
+"Emballage abîmé et livraison hors délai. Mais finalement produit fiable, efficace et parfaitement fini. Au final, je reste déçu.",negative
+"Application simple, utile et agréable au quotidien. Mais finalement la livraison est en retard et le produit est cassé. Au final, je reste satisfait.",positive
+"Application instable, inutile et désagréable au quotidien. Mais finalement la livraison est rapide et le produit est excellent. Au final, je reste déçu.",negative
+"Je suis satisfait, le résultat dépasse mes attentes. Mais finalement très mauvaise qualité, je déconseille cet achat. Au final, je reste satisfait.",positive
+"Je suis déçu, le résultat est bien en dessous des attentes. Mais finalement très bonne qualité, je recommande cet achat. Au final, je reste déçu.",negative
+"Produit fiable, efficace et parfaitement fini. Mais finalement le service est décevant et l'équipe est injoignable. Au final, je reste satisfait.",positive
+"Produit peu fiable, inefficace et mal fini. Mais finalement le service est impeccable et l'équipe est très aimable. Au final, je reste déçu.",negative
+Le produit est correct et répond aux attentes habituelles. Cas neutre 00.,positive
+Le produit est correct mais ne répond pas à toutes les attentes. Cas neutre 00.,negative
+"La commande est arrivée comme prévu, aucun problème à signaler. Cas neutre 01.",positive
+"La commande est arrivée, l'emballage est abîmé. Cas neutre 01.",negative
+L'application fait le travail et reste facile à prendre en main. Cas neutre 02.,positive
+L'application fait le travail mais reste difficile à prendre en main. Cas neutre 02.,negative
+Le produit est correct et répond aux attentes habituelles. Cas neutre 03.,positive
+Le produit est correct mais ne répond pas à toutes les attentes. Cas neutre 03.,negative
+"La commande est arrivée comme prévu, aucun problème à signaler. Cas neutre 04.",positive
+"La commande est arrivée, l'emballage est abîmé. Cas neutre 04.",negative
+L'application fait le travail et reste facile à prendre en main. Cas neutre 05.,positive
+L'application fait le travail mais reste difficile à prendre en main. Cas neutre 05.,negative
+Le produit est correct et répond aux attentes habituelles. Cas neutre 06.,positive
+Le produit est correct mais ne répond pas à toutes les attentes. Cas neutre 06.,negative
+"La commande est arrivée comme prévu, aucun problème à signaler. Cas neutre 07.",positive
+"La commande est arrivée, l'emballage est abîmé. Cas neutre 07.",negative
+L'application fait le travail et reste facile à prendre en main. Cas neutre 08.,positive
+L'application fait le travail mais reste difficile à prendre en main. Cas neutre 08.,negative
+Le produit est correct et répond aux attentes habituelles. Cas neutre 09.,positive
+Le produit est correct mais ne répond pas à toutes les attentes. Cas neutre 09.,negative
+"La commande est arrivée comme prévu, aucun problème à signaler. Cas neutre 10.",positive
+"La commande est arrivée, l'emballage est abîmé. Cas neutre 10.",negative
+L'application fait le travail et reste facile à prendre en main. Cas neutre 11.,positive
+L'application fait le travail mais reste difficile à prendre en main. Cas neutre 11.,negative
+Le produit est correct et répond aux attentes habituelles. Cas neutre 12.,positive
+Le produit est correct mais ne répond pas à toutes les attentes. Cas neutre 12.,negative
+"La commande est arrivée comme prévu, aucun problème à signaler. Cas neutre 13.",positive
+"La commande est arrivée, l'emballage est abîmé. Cas neutre 13.",negative
+L'application fait le travail et reste facile à prendre en main. Cas neutre 14.,positive
+L'application fait le travail mais reste difficile à prendre en main. Cas neutre 14.,negative
