@@ -8,6 +8,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 from api.model import SentimentClassifier, load_classifier
+from api.rag_router import router as rag_router
 from api.schemas import HealthResponse, PredictionRequest, PredictionResponse
 
 
@@ -17,6 +18,7 @@ async def lifespan(application: FastAPI) -> AsyncIterator[None]:
         application.state.classifier = load_classifier()
     except FileNotFoundError:
         application.state.classifier = None
+    application.state.rag = None
     yield
 
 
@@ -37,6 +39,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.include_router(rag_router)
 
 
 def get_classifier(request: Request) -> SentimentClassifier:

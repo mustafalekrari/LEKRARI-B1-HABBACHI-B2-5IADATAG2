@@ -5,6 +5,7 @@ __pycache__/
 *.egg-info/
 dist/
 build/
+.mypy_cache/
 
 # Secrets
 .env
@@ -19,6 +20,11 @@ data/*
 !data/sample_reviews.csv
 !data/jeu_or.csv
 !data/avis_exemple.csv
+!data/corpus/
+!data/corpus/*.md
+!data/eval/
+!data/eval/*.jsonl
+data/chroma/
 mlruns/
 mlflow.db
 

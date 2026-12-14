@@ -1,16 +1,14 @@
-# React + Vite
+# Interface React
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Interface React/Vite de l'application d'analyse de sentiment et d'interrogation
+du cours. Elle consomme l'API FastAPI, définie par `VITE_API_URL` (par défaut
+`http://127.0.0.1:8000`).
 
-Currently, two official plugins are available:
+```powershell
+npm install
+npm run dev
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Le backend et les prérequis RAG se lancent depuis la racine du dépôt. Voir
+`../README.md` pour démarrer l'application et `../docs/TP7_MARCHE_A_SUIVRE.md`
+pour configurer le RAG local.

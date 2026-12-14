@@ -19,6 +19,8 @@ function App() {
   const [tab, setTab] = useState('single')
   const [rows, setRows] = useState([])
   const [fileName, setFileName] = useState('')
+  const [ragQuestion, setRagQuestion] = useState('')
+  const [ragResult, setRagResult] = useState(null)
   const fileInput = useRef(null)
 
   useEffect(() => {
@@ -50,6 +52,34 @@ function App() {
       const payload = await response.json()
       if (!response.ok) throw new Error(payload.detail || 'Erreur de l’API')
       setResult(payload)
+    } catch (requestError) {
+      setError(requestError.message === 'Failed to fetch'
+        ? 'API injoignable. Lancez d’abord le serveur FastAPI.'
+        : requestError.message)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  async function askCourse() {
+    if (ragQuestion.trim().length < 3) {
+      setError('La question doit contenir au moins 3 caractères.')
+      setRagResult(null)
+      return
+    }
+
+    setLoading(true)
+    setError('')
+    setRagResult(null)
+    try {
+      const response = await fetch(`${API_URL}/v1/rag/ask`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: ragQuestion }),
+      })
+      const payload = await response.json()
+      if (!response.ok) throw new Error(payload.detail || 'Erreur du service RAG')
+      setRagResult(payload)
     } catch (requestError) {
       setError(requestError.message === 'Failed to fetch'
         ? 'API injoignable. Lancez d’abord le serveur FastAPI.'
@@ -145,6 +175,9 @@ function App() {
           <button className={tab === 'batch' ? 'active' : ''} onClick={() => setTab('batch')}>
             Fichier CSV
           </button>
+          <button className={tab === 'course' ? 'active' : ''} onClick={() => setTab('course')}>
+            Interroger le cours
+          </button>
         </div>
 
         {tab === 'single' ? (
@@ -178,7 +211,7 @@ function App() {
               </div>
             )}
           </div>
-        ) : (
+        ) : tab === 'batch' ? (
           <div className="panel">
             <input
               ref={fileInput}
@@ -223,6 +256,56 @@ function App() {
                 </div>
                 <button className="primary download" onClick={downloadCsv}>Télécharger les résultats</button>
               </>
+            )}
+          </div>
+        ) : (
+          <div className="panel">
+            <label htmlFor="course-question">Votre question sur le cours</label>
+            <textarea
+              id="course-question"
+              value={ragQuestion}
+              maxLength={500}
+              onChange={(event) => setRagQuestion(event.target.value)}
+              placeholder="Ex. Comment télécharger le modèle de langage ?"
+            />
+            <div className="panel-footer">
+              <span>Réponses fondées sur les documents du cours</span>
+              <button className="primary" onClick={askCourse} disabled={loading}>
+                {loading ? 'Recherche...' : 'Poser la question'}
+              </button>
+            </div>
+
+            {error && <div className="alert error">{error}</div>}
+            {ragResult && (
+              <div className="rag-answer">
+                <div className={`result ${ragResult.answer.hors_corpus ? 'indetermine' : 'positive'}`}>
+                  <div>
+                    <span>{ragResult.answer.hors_corpus ? 'Réponse non étayée par le cours' : 'Réponse'}</span>
+                    <strong>{ragResult.answer.reponse}</strong>
+                  </div>
+                  <div className="confidence">
+                    <span>Confiance</span>
+                    <strong>{Math.round(ragResult.answer.confiance * 100)}%</strong>
+                  </div>
+                </div>
+                {ragResult.answer.citations.length > 0 && (
+                  <section className="citations">
+                    <h2>Citations</h2>
+                    {ragResult.answer.citations.map((citation, index) => (
+                      <blockquote key={`${citation.source}-${index}`}>
+                        <p>« {citation.extrait} »</p>
+                        <cite>{citation.source} · {citation.section}</cite>
+                      </blockquote>
+                    ))}
+                  </section>
+                )}
+                {ragResult.sources.length > 0 && (
+                  <p className="source-note">
+                    {ragResult.sources.length} passage(s) consulté(s)
+                    {ragResult.llm_appele ? ` · modèle interrogé en ${ragResult.latence_s ?? '?'} s` : ' · réponse sans appel au modèle'}
+                  </p>
+                )}
+              </div>
             )}
           </div>
         )}

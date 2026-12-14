@@ -33,7 +33,8 @@ sentiment-app/
 ├── models/          # modèle entraîné (jamais dans Git), métriques versionnées
 ├── src/             # génération des données, entraînement, évaluation et prédiction
 ├── api/             # API FastAPI (TP3 et TP4)
-├── ui/              # client API et interface Streamlit (TP5)
+├── app/             # interface React/Vite (TP5 et TP7)
+├── rag/, llm/       # recherche documentaire locale et client LLM (TP7)
 ├── tests/           # pytest (environnement, modèle et interface)
 ├── scripts/         # utilitaires (check_setup, nouveau cas de cadrage)
 └── docs/            # cadrage du TP1 et comptes rendus des TP2 à TP5
@@ -91,6 +92,41 @@ L'interface React/Vite appelle l'API sur `http://127.0.0.1:8000`, permet de
 classer un avis ou un CSV contenant une colonne `text`, affiche le verdict,
 la confiance et le résumé, puis télécharge les résultats. L'adresse API peut
 être définie via `VITE_API_URL` dans l'environnement React.
+
+## TP7 : interroger le cours avec un RAG local
+
+Le RAG retrouve des passages dans `data/corpus/`, puis demande une réponse
+citée à un modèle local Ollama. Préparez d'abord Ollama et le modèle d'embedding
+(voir `docs/RAPPORT_TP7.md` et l'archive de consignes), puis depuis la racine :
+
+```powershell
+ollama pull qwen2.5:3b
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements-rag.txt
+python -c "from sentence_transformers import SentenceTransformer as S; S('ibm-granite/granite-embedding-107m-multilingual')"
+Copy-Item .env.rag.example .env
+python -m rag.ingest
+```
+
+Le fichier `.env` est local et ignoré par Git. Si vous avez déjà un autre modèle
+Ollama (par exemple `llama3:latest`), mettez son nom exact dans `LLM_MODEL`;
+sinon, téléchargez le modèle indiqué dans `.env.rag.example`. Ensuite démarrez
+FastAPI et React comme ci-dessus. L’onglet
+« Interroger le cours » appelle `POST /v1/rag/ask`; l’API conserve aussi
+`/health` et `/predict`. Le seuil `RAG_SEUIL` et les paramètres Ollama se
+configurent dans `.env`. L’index ChromaDB `data/chroma/` est régénérable et
+ignoré par Git. Les bibliothèques RAG restent optionnelles pour les fonctions
+de sentiment; le RAG se charge à la première requête.
+
+Les étapes complètes sont dans [docs/TP7_PREREQUIS.md](docs/TP7_PREREQUIS.md)
+et [docs/TP7_MARCHE_A_SUIVRE.md](docs/TP7_MARCHE_A_SUIVRE.md); le
+[rapport](docs/RAPPORT_TP7.md) sert à consigner vos mesures.
+
+Évaluation de la recherche (sans appel au LLM) :
+
+```powershell
+python -m rag.eval --recherche
+```
 
 ## Membres du binôme
 

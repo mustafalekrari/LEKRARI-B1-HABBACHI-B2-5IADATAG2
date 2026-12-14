@@ -235,6 +235,30 @@ textarea::placeholder { color: #adb3c0; }
 .result strong { color: #30394b; }
 .confidence { text-align: right; }
 
+.rag-answer { margin-top: 16px; }
+.rag-answer .result { margin-top: 0; }
+.rag-answer .result strong { font-weight: 600; line-height: 1.55; }
+
+.citations { margin-top: 20px; }
+.citations h2 {
+  margin: 0 0 10px;
+  color: #30394b;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.citations blockquote {
+  margin: 8px 0;
+  padding: 12px 14px;
+  border-left: 3px solid #7774df;
+  border-radius: 0 8px 8px 0;
+  background: #f7f8ff;
+}
+
+.citations blockquote p { margin: 0 0 6px; color: #384155; font-size: 13px; }
+.citations cite { color: #858da0; font-size: 11px; font-style: normal; }
+.source-note { margin: 12px 0 0; color: #8a92a2; font-size: 12px; }
+
 .dropzone {
   width: 100%;
   min-height: 220px;
@@ -318,4 +342,5 @@ th {
   .heading > p:last-child { font-size: 14px; }
   .panel { padding: 18px; }
   .summary { grid-template-columns: 1fr; }
+  .tabs button { padding: 9px 10px; font-size: 11px; }
 }
