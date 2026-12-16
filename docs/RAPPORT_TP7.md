@@ -49,19 +49,25 @@ suffit donc à distinguer les deux catégories. Le seuil de 0,55 évite de
 rejeter la question légitime la moins bien classée; la consigne d'abstention et
 la vérification des citations doivent aussi être évaluées.
 
-## Limites des essais avec le modèle de langage
+## Mise à jour des essais avec le modèle de langage — 16 décembre 2026
 
-L'archive TP7 configure `qwen2.5:3b`, mais ce modèle n'était pas présent dans
-Ollama sur le poste au moment des essais. Seul `llama3:latest` était installé.
-Une tentative avec ce dernier n'a pas terminé dans le temps disponible, et une
-requête avec le modèle configuré a renvoyé `NotFoundError`. Les essais T1, T2
-et T6 de génération, l'évaluation complète T7 et les six réponses manuelles T8
-ne sont donc pas présentés comme réussis ni mesurés.
+Lors des essais initiaux, `qwen2.5:3b` n'était pas installé : T1, T2 et T6
+n'avaient pas pu être validés. Il a depuis été téléchargé dans Ollama, avec
+`llama3.2:1b` comme modèle de repli. Les prérequis T0 réussissent maintenant
+en **7/7**.
 
-Pour compléter ces mesures, il faut installer `qwen2.5:3b` avec Ollama ou
-modifier `LLM_MODEL` dans `.env` pour désigner un modèle déjà installé, puis
-redémarrer FastAPI. Les métriques de citations, de fidélité aux mots-clés et
-d'abstention hors corpus restent à relever avec le modèle actif.
+| Essai complémentaire | Résultat |
+|---|---|
+| T1, appels directs à Ollama | Deux réponses générées avec `qwen2.5:3b` |
+| T2, sortie JSON structurée | Objet validé par Pydantic au deuxième essai |
+| Index et recherche | 139 passages; rappel@k = 1,00; scores observés de 0,59 à 0,77 pour les questions du jeu |
+| API `/v1/rag/stats` | 139 passages, modèle `qwen2.5:3b`, exécution locale |
+| API `/v1/rag/ask` | Une question trop courte est refusée; une question complète a échoué avec une erreur 502 après deux sorties JSON non conformes du modèle |
+
+La génération directe et le format JSON sont donc vérifiés, mais l'appel de
+bout en bout via l'API RAG n'est pas encore validé. L'évaluation complète T7,
+les réponses manuelles T8 et les mesures de citations, de fidélité aux
+passages et d'abstention restent à effectuer après correction de cette erreur.
 
 ## Réponses aux questions
 
@@ -126,9 +132,9 @@ LLM; cela ne remplace pas l'évaluation complète des réponses générées.
 
 ## Conclusion
 
-Le corpus est indexé localement et les dix questions de recherche couvertes
-par le jeu de test retrouvent un passage attendu parmi les quatre premiers.
-L'API et l'interface React sont intégrées, et les vérifications logicielles
-passent. La validation de la qualité des réponses, des citations générées et
-des injections dépend encore de l'installation et de l'essai d'un modèle
-Ollama disponible.
+Le corpus est indexé localement et les questions du jeu de recherche retrouvent
+un passage attendu parmi les quatre premiers. L'API et l'interface React sont
+intégrées, et les vérifications logicielles passent. Le modèle Ollama est
+maintenant disponible et génère des réponses, mais l'appel RAG complet a encore
+échoué lors d'un essai; la qualité des réponses, des citations générées et des
+abstentions doit donc être validée après correction.
