@@ -134,6 +134,22 @@ def test_ingest_route_reports_index_counts(monkeypatch):
     }
 
 
+def test_ingest_can_rebuild_the_whole_index(monkeypatch):
+    effaces = []
+    module = ModuleType("rag.ingest")
+    module.ingerer = lambda **_: {}
+    module.vider_index = effaces.append
+    monkeypatch.setitem(sys.modules, "rag.ingest", module)
+
+    with create_client() as client:
+        simple = client.post("/v1/rag/ingest", json={"vider": False})
+        assert effaces == []
+        complet = client.post("/v1/rag/ingest", json={"vider": True})
+
+    assert simple.status_code == complet.status_code == 200
+    assert len(effaces) == 1
+
+
 def test_rag_is_initialized_lazily(monkeypatch):
     module = ModuleType("rag.generate")
     module.RagPipeline = FakeRag

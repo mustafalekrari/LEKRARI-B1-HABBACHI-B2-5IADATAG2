@@ -128,6 +128,25 @@ et [docs/TP7_MARCHE_A_SUIVRE.md](docs/TP7_MARCHE_A_SUIVRE.md); le
 python -m rag.eval --recherche
 ```
 
+## Tableau de bord
+
+```bash
+bash lancer_tout.sh
+```
+
+Lance l'API, MLflow et le tableau de bord (http://localhost:8501) : état des services, analyse de
+sentiment, assistant RAG et comparaison des essais. Ollama doit être ouvert. macOS et Linux.
+
+## Docker et interface du RAG
+
+```powershell
+docker compose up -d --build --wait
+python scripts/smoke_test.py
+```
+
+Mode d'emploi complet, interface Streamlit du RAG et correction de l'erreur 502 :
+[docs/docker-et-rag.md](docs/docker-et-rag.md).
+
 ## Membres du binôme
 
 | Rôle | Nom | Identifiant GitHub | Courriel | Contribution |

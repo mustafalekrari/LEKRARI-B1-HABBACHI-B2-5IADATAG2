@@ -1,0 +1,7 @@
+# Dépendances de l'image Docker de l'API (mêmes versions que pyproject.toml).
+# Volontairement court : ni MLflow, ni DVC, ni PyTorch dans l'image.
+fastapi>=0.115,<0.116
+uvicorn>=0.30,<0.31
+pydantic>=2.9,<3
+scikit-learn>=1.5,<1.6
+joblib>=1.4,<2

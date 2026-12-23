@@ -9,9 +9,11 @@ from __future__ import annotations
 import os
 import time
 from dataclasses import dataclass, field
+from typing import Any
 
 from dotenv import load_dotenv
-from openai import OpenAI
+from openai import APIStatusError, OpenAI
+from openai.types.chat import ChatCompletion
 
 load_dotenv()  # lit .env s'il existe ; ne remplace pas les variables déjà définies
 
@@ -22,7 +24,7 @@ class LLMConfig:
     api_key: str = field(default_factory=lambda: os.getenv("LLM_API_KEY", "ollama"))
     model: str = field(default_factory=lambda: os.getenv("LLM_MODEL", "qwen2.5:3b"))
     temperature: float = field(default_factory=lambda: float(os.getenv("LLM_TEMPERATURE", "0")))
-    max_tokens: int = field(default_factory=lambda: int(os.getenv("LLM_MAX_TOKENS", "512")))
+    max_tokens: int = field(default_factory=lambda: int(os.getenv("LLM_MAX_TOKENS", "800")))
     timeout: float = field(default_factory=lambda: float(os.getenv("LLM_TIMEOUT", "120")))
 
     @property
@@ -44,10 +46,41 @@ class LLMClient:
         self.last_latency_s: float = 0.0
         self.last_usage: dict[str, int] = {}
 
-    def chat(self, system: str, user: str, *, json_mode: bool = False) -> str:
-        """Envoie un couple (consigne système, message utilisateur) et renvoie le texte."""
+    def chat(
+        self, system: str, user: str, *, json_mode: bool | dict[str, Any] = False
+    ) -> str:
+        """Envoie un couple (consigne système, message utilisateur) et renvoie le texte.
+
+        json_mode : True impose du JSON quelconque ; un schéma JSON impose aussi sa structure.
+        """
         t0 = time.perf_counter()
-        resp = self._client.chat.completions.create(
+        try:
+            resp = self._creer(system, user, json_mode)
+        except APIStatusError as err:
+            # Serveur trop ancien pour les schémas : on retombe sur le mode JSON simple.
+            if not isinstance(json_mode, dict) or err.status_code not in (400, 422, 500, 501):
+                raise
+            resp = self._creer(system, user, True)
+        self.last_latency_s = time.perf_counter() - t0
+        u = resp.usage
+        self.last_usage = {
+            "prompt_tokens": getattr(u, "prompt_tokens", 0),
+            "completion_tokens": getattr(u, "completion_tokens", 0),
+        }
+        return resp.choices[0].message.content or ""
+
+    def _creer(
+        self, system: str, user: str, json_mode: bool | dict[str, Any]
+    ) -> ChatCompletion:
+        response_format: dict[str, Any] | None = None
+        if isinstance(json_mode, dict):
+            response_format = {
+                "type": "json_schema",
+                "json_schema": {"name": "reponse", "schema": json_mode},
+            }
+        elif json_mode:
+            response_format = {"type": "json_object"}
+        return self._client.chat.completions.create(
             model=self.config.model,
             messages=[
                 {"role": "system", "content": system},
@@ -56,13 +89,6 @@ class LLMClient:
             temperature=self.config.temperature,
             max_tokens=self.config.max_tokens,
             extra_body=(
-                {"response_format": {"type": "json_object"}} if json_mode else None
+                {"response_format": response_format} if response_format else None
             ),
         )
-        self.last_latency_s = time.perf_counter() - t0
-        u = resp.usage
-        self.last_usage = {
-            "prompt_tokens": getattr(u, "prompt_tokens", 0),
-            "completion_tokens": getattr(u, "completion_tokens", 0),
-        }
-        return resp.choices[0].message.content or ""

@@ -49,12 +49,18 @@ def ingerer(
     return bilan
 
 
+def vider_index(col: chromadb.Collection) -> int:
+    """Efface tous les chunks (nécessaire après un retrait) ; renvoie le nombre effacé."""
+    ids = col.get()["ids"]
+    if ids:
+        col.delete(ids=ids)
+    return len(ids)
+
+
 if __name__ == "__main__":
     col = get_collection()
     if "--vider" in sys.argv:
-        ids = col.get()["ids"]
-        if ids:
-            col.delete(ids=ids)
+        vider_index(col)
     for nom, b in ingerer(col=col).items():
         print(f"{b['chunks']:4d} chunks dont {b['tronques']:2d} tronqués  {nom}")
     print(f"total dans l'index : {col.count()}")
