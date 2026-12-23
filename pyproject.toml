@@ -6,6 +6,9 @@ exclude = ["sentiment-app"]
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I", "B"]
 
+[tool.ruff.lint.per-file-ignores]
+"tp8/lancer.py" = ["I001"]   # fichier du kit TP8, laissé tel quel
+
 [tool.mypy]
 python_version = "3.11"
 strict = true
