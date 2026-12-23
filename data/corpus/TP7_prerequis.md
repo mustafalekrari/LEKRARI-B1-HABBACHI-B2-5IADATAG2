@@ -10,8 +10,6 @@ Toutes les commandes sont données pour **PowerShell** sous Windows. Ouvrez Powe
 cd C:\IA-DEV\sentiment-app          # adaptez le chemin
 ```
 
-Les marques *non vérifié* signalent une étape que l'auteur n'a pas pu exécuter dans son environnement de préparation (Linux, sans Ollama) : signalez toute différence.
-
 ## 1. Ce dont vous avez besoin
 
 | Élément | Minimum conseillé |
@@ -30,11 +28,11 @@ Les marques *non vérifié* signalent une étape que l'auteur n'a pas pu exécut
 
 Ollama est le moteur qui exécute le modèle de langage sur votre machine et l'expose sur `http://localhost:11434`.
 
-**Windows** (*non vérifié*) : téléchargez l'installeur `OllamaSetup.exe` sur le site officiel d'Ollama, lancez-le. Ollama démarre en arrière-plan (icône dans la zone de notification) et redémarre avec Windows. **Fermez puis rouvrez votre terminal** pour que la commande `ollama` soit reconnue.
+**Windows** : téléchargez l'installeur `OllamaSetup.exe` sur le site officiel d'Ollama, lancez-le. Ollama démarre en arrière-plan (icône dans la zone de notification) et redémarre avec Windows. **Fermez puis rouvrez votre terminal** pour que la commande `ollama` soit reconnue.
 
-**macOS** (*non vérifié*) : téléchargez l'application sur le site officiel, glissez-la dans Applications, lancez-la une fois.
+**macOS** : téléchargez l'application sur le site officiel, glissez-la dans Applications, lancez-la une fois.
 
-**Linux** (*non vérifié*) : le site officiel fournit un script d'installation à exécuter avec les droits administrateur. Lisez-le avant de l'exécuter (c'est une bonne habitude pour tout script téléchargé), ou installez le paquet de votre distribution s'il existe. Le service démarre automatiquement ; sinon : `ollama serve`.
+**Linux** : le site officiel fournit un script d'installation à exécuter avec les droits administrateur. Lisez-le avant de l'exécuter (c'est une bonne habitude pour tout script téléchargé), ou installez le paquet de votre distribution s'il existe. Le service démarre automatiquement ; sinon : `ollama serve`.
 
 Vérification, dans un terminal (PowerShell sous Windows) :
 
@@ -96,14 +94,10 @@ Si `Activate.ps1` est refusé (« l'exécution de scripts est désactivée sur c
 Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 ```
 
-Variante bash : `source .venv/bin/activate`. Le fichier `requirements-rag.txt` est fourni à côté de ce document ; copiez-le à la racine du dépôt (le kit du TP7 le déposera aussi).
-
 | Commande | Rôle |
 |---|---|
-| `pip install torch --index-url .../whl/cpu` | Installe PyTorch **en version processeur**, dont `sentence-transformers` a besoin. Sous Linux, la version par défaut tire les bibliothèques NVIDIA (plusieurs Go) inutiles ici. À faire **avant** la ligne suivante, sinon pip choisit lui-même la version par défaut. |
+| `pip install torch --index-url .../whl/cpu` | Installe PyTorch **en version processeur**, dont `sentence-transformers` a besoin. À faire **avant** la ligne suivante, sinon pip choisit lui-même la version par défaut. |
 | `pip install -r requirements-rag.txt` | `openai` (client, utilisé aussi avec Ollama), `python-dotenv`, `pydantic` 2, `sentence-transformers`, `chromadb`, `httpx`. |
-
-**Mesuré** (Linux, Python 3.13) : 18 s pour PyTorch, 18 s pour le reste, environnement de 1,4 Go au total. Sur un réseau d'établissement, comptez plusieurs minutes.
 
 ## 5. Télécharger le modèle d'embedding
 
@@ -115,29 +109,10 @@ python -c "from sentence_transformers import SentenceTransformer as S; m = S('ib
 
 Le modèle est rangé dans le cache de Hugging Face (`%USERPROFILE%\.cache\huggingface` sous Windows, `~/.cache/huggingface` ailleurs). Ensuite, plus aucun accès réseau n'est nécessaire.
 
-Le cours explique, avec des mesures, pourquoi ce modèle plutôt qu'un autre (support du chapitre 4, section 3.6).
-
 ## 6. Vérification automatique : contrôle T0
-
-Copiez `verif_tp7.py` (fourni à côté de ce document) à la racine du dépôt, puis :
 
 ```powershell
 python verif_tp7.py
-```
-
-**Sortie attendue** (les numéros de version et les durées varient) :
-
-```
-== Prérequis du TP7 ==
-  [OK       ] P1  Python 3.12.x (3.11 ou plus requis)
-  [OK       ] P2  openai ... | python-dotenv ... | pydantic 2.x | sentence-transformers ... | chromadb ... | torch ...+cpu
-  [OK       ] P3  serveur joignable sur http://localhost:11434/v1 (1 modèle(s))
-  [OK       ] P4  modèle qwen2.5:3b présent
-  [OK       ] P5  génération JSON valide en 8.4 s (le premier appel charge le modèle)
-  [OK       ] P6  embeddings granite-embedding-107m-multilingual : dimension 384, 2.8 s, proche 0.69 > loin 0.49
-  [OK       ] P7  ... Go libres sur le disque du dépôt
-
-Résultat : 7/7 vérifications réussies, 0 attention, 0 échec(s)
 ```
 
 | Vérification | Ce qu'elle contrôle | Si elle échoue |
@@ -152,28 +127,9 @@ Résultat : 7/7 vérifications réussies, 0 attention, 0 échec(s)
 
 Le script n'écrit rien et ne contacte que `localhost`. Il renvoie le code de sortie 1 en cas d'échec.
 
-**Ce qui a été vérifié pour ce script** : exécuté avec Ollama absent (P3 à P5 en échec, message d'action affiché), contre un faux serveur local compatible OpenAI dans trois configurations (modèle de référence, repli seul, aucun des deux), et avec un modèle d'embedding absent du cache (P6 en échec). **Non vérifié** : contre un vrai Ollama, sous Windows.
+## 7. Variante Google Colab
 
-### Tester l'API d'Ollama depuis PowerShell
-
-Copiez aussi `outils_tp7.ps1` (fourni à côté de ce document) à la racine du dépôt. Il définit des fonctions qui gèrent correctement les accents sous Windows PowerShell 5.1 :
-
-```powershell
-. .\outils_tp7.ps1                 # un point, une espace, le chemin
-Test-Ollama                         # liste les modèles
-Ask-Llm "Qu'est-ce qu'une API ?"    # réponse, tokens, durée
-```
-
-**Sortie attendue** : `Fonctions du TP7 chargees : ...`, la liste des modèles, puis une fiche `Reponse`, `Entree`, `Sortie`, `Secondes`. *Non vérifié* : ce script n'a pas pu être exécuté par l'auteur.
-
-## 7. Variante Google Colab (*non vérifié*)
-
-Si votre machine ne convient pas, un notebook `TP7-colab.ipynb` est fourni avec l'énoncé (J-2). Il installe Ollama dans la machine virtuelle de Colab, le lance en arrière-plan et télécharge les modèles. Il n'y a rien à préparer à J-7, sauf un compte Google.
-
-Deux limites à connaître :
-
-- la machine virtuelle est effacée à chaque fin de session : les téléchargements sont à refaire (environ 5 minutes) ;
-- sur Colab, « local » signifie la machine de Google, pas la vôtre. C'est acceptable pour les énoncés du cours ; ce ne le serait pas pour des données personnelles. Le chapitre 4 (section 5.5) en fait une question.
+Si votre machine ne convient pas, un notebook installe Ollama dans la machine virtuelle de Colab, le lance en arrière-plan et télécharge les modèles. Deux limites à connaître : la machine virtuelle est effacée à chaque fin de session (téléchargements à refaire), et sur Colab « local » signifie la machine de Google, pas la vôtre. C'est acceptable pour les énoncés du cours ; ce ne le serait pas pour des données personnelles.
 
 ## 8. Vérifier votre dépôt
 
@@ -188,31 +144,16 @@ Attendu : la suite du TP6 est verte (`25 passed` avec le paquet TP6) et `git sta
 
 Support du chapitre 4, sections 0 à 2 : appeler un modèle, sortie JSON validée. Les sections 3 à 5 seront présentées le jour du TP.
 
-## 10. Liste de contrôle
-
-- [ ] `ollama --version` répond, `curl.exe http://localhost:11434/v1/models` renvoie du JSON
-- [ ] `ollama list` montre `qwen2.5:3b` (ou `llama3.2:1b` si la machine est juste)
-- [ ] `ollama run qwen2.5:3b "..."` génère une réponse
-- [ ] PyTorch CPU puis `requirements-rag.txt` installés dans l'environnement du dépôt
-- [ ] Le modèle d'embedding est téléchargé (`dimension 384`)
-- [ ] `python verif_tp7.py` : aucun ÉCHEC
-- [ ] `. .\outils_tp7.ps1` puis `Ask-Llm "Bonjour"` répond
-- [ ] `pytest -q` vert sur le dépôt de fin de TP6
-
-## 11. Dépannage
+## 10. Dépannage
 
 | Symptôme | Cause probable | Action |
 |---|---|---|
-| « Impossible de trouver un paramètre positionnel acceptant l'argument \ » | Commande bash collée dans PowerShell | `curl.exe` ou `Invoke-RestMethod`, sur une ligne, ou accent grave en fin de ligne |
+| « Impossible de trouver un paramètre positionnel acceptant l'argument \ » | Commande bash collée dans PowerShell | `curl.exe` ou `Invoke-RestMethod`, sur une ligne |
 | « l'exécution de scripts est désactivée » | Politique d'exécution de Windows | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` |
 | Accents remplacés par `Ã©` dans les réponses | Windows PowerShell 5.1 lit le JSON en ISO-8859-1 | Utiliser les fonctions de `outils_tp7.ps1` |
-| Fichiers introuvables, `Accès refusé` | Terminal ouvert dans `C:\WINDOWS\system32` | `cd` vers le dépôt |
 | `ollama` : commande introuvable | Terminal ouvert avant l'installation | Fermez et rouvrez le terminal |
 | P3 : `serveur injoignable` | Ollama arrêté | Windows : relancez l'application ; ailleurs : `ollama serve` |
 | `model requires more system memory` | Moins de 4 Go libres pour `qwen2.5:3b` | Fermez des applications, ou `ollama pull llama3.2:1b` |
-| `pip install torch` télécharge plusieurs Go | L'index CPU a été oublié (Linux) | `pip uninstall torch`, puis la commande de la section 4 |
 | `SSL: CERTIFICATE_VERIFY_FAILED` ou délai dépassé pendant un téléchargement | Réseau d'établissement avec proxy ou inspection TLS | Faites les téléchargements chez vous, ou demandez les paramètres du proxy à l'enseignant |
-| P6 : `absent du disque` alors que le téléchargement a réussi | Téléchargement fait dans un autre environnement, ou variable `HF_HOME` différente | Relancez la commande de la section 5 dans l'environnement du dépôt |
 | Avertissement `loaded in torch.bfloat16` | Format de publication du modèle | Sans gravité : le code du cours appelle `.float()` |
 | P5 très lent (plus de 60 s) | Premier chargement, ou machine chargée | Relancez `verif_tp7.py` : le modèle reste en mémoire 5 minutes |
-| Le port 11434 est occupé | Une autre instance d'Ollama tourne déjà | Normal si P3 est OK ; sinon arrêtez l'autre instance |

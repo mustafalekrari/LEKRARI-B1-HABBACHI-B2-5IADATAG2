@@ -7,6 +7,8 @@ Le numéro de version suit les TP : 0.N.0 à la fin du TP N. Chaque version publ
 - Images Docker de l'API et de l'interface, `docker-compose.yml` et test de réception.
 - Interface Streamlit du RAG, son test et `ajouter_document.ps1`.
 - `POST /v1/rag/ingest` accepte `{"vider": true}` pour reconstruire l'index.
+- Corpus, questions d'évaluation et fichier piégé du dernier kit TP7 (59 passages), `RAG_SEUIL=0.65`.
+- Pipeline Kubeflow du TP8 dans `tp8/`, avec l'étape `signaler_refus`.
 - Correction : erreur 502 de `/v1/rag/ask` sur des écarts de forme du modèle.
 
 ## 0.6.0 (TP6) : le paquet
