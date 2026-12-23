@@ -8,6 +8,7 @@ Le numéro de version suit les TP : 0.N.0 à la fin du TP N. Chaque version publ
 - Interface Streamlit du RAG, son test et `ajouter_document.ps1`.
 - `POST /v1/rag/ingest` accepte `{"vider": true}` pour reconstruire l'index.
 - Corpus, questions d'évaluation et fichier piégé du dernier kit TP7 (59 passages), `RAG_SEUIL=0.65`.
+- Tableau de bord Streamlit (`ui/tableau_de_bord.py`) et script `lancer_tout.sh`.
 - Pipeline Kubeflow du TP8 dans `tp8/`, avec l'étape `signaler_refus`.
 - Correction : erreur 502 de `/v1/rag/ask` sur des écarts de forme du modèle.
 

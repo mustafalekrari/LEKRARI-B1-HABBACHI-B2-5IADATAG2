@@ -231,7 +231,7 @@ if "historique" not in st.session_state:
 
 with st.sidebar:
     st.header("Connexion")
-    api = st.text_input("Adresse de l'API", os.getenv("API_URL", "http://localhost:8000")).rstrip("/")
+    api = st.text_input("Adresse de l'API", st.session_state.get("adresse_rag") or os.getenv("API_URL", "http://localhost:8000")).rstrip("/")
     try:
         stats = lire_stats(api)
         st.success("API joignable")

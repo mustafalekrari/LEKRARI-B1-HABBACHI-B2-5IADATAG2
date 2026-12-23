@@ -128,6 +128,15 @@ et [docs/TP7_MARCHE_A_SUIVRE.md](docs/TP7_MARCHE_A_SUIVRE.md); le
 python -m rag.eval --recherche
 ```
 
+## Tableau de bord
+
+```bash
+bash lancer_tout.sh
+```
+
+Lance l'API, MLflow et le tableau de bord (http://localhost:8501) : état des services, analyse de
+sentiment, assistant RAG et comparaison des essais. Ollama doit être ouvert. macOS et Linux.
+
 ## Docker et interface du RAG
 
 ```powershell
