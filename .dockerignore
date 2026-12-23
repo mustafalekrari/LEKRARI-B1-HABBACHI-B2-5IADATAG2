@@ -1,0 +1,12 @@
+# Liste blanche : tout est exclu, sauf ce que les Dockerfile copient.
+# Un nouveau fichier (secret, données, modèle) n'entre donc jamais par oubli.
+*
+!requirements-api.txt
+!requirements-ui.txt
+!api
+!rag
+!sentiment_app
+!ui
+**/__pycache__
+**/*.pyc
+**/.env*
