@@ -11,7 +11,7 @@ from llm.client import LLMClient
 from rag.errors import RagGenerationError
 from rag.prompts import SYSTEM_RAG
 from rag.retrieve import Hit, Retriever
-from rag.schemas import Citation, RagAnswer, reparer_brouillon
+from rag.schemas import Citation, RagAnswer, reparer_brouillon, schema_generation
 from rag.structured import ask_structured
 
 SEUIL_PERTINENCE = float(os.getenv("RAG_SEUIL", "0.55"))
@@ -28,7 +28,8 @@ def formater_contexte(hits: list[Hit]) -> str:
 def verifier_citations(reponse: RagAnswer, hits: list[Hit]) -> tuple[RagAnswer, list[Citation]]:
     """Garde les citations dont l'extrait figure vraiment dans un passage fourni."""
     def normal(s: str) -> str:
-        return " ".join(s.split()).lower()
+        # Les marques Markdown (` et *) ne changent pas le texte cité.
+        return " ".join(s.replace("`", "").replace("*", "").split()).lower()
 
     # Plusieurs passages peuvent venir du même fichier : on les garde tous.
     textes: dict[str, list[str]] = {}
@@ -68,10 +69,17 @@ class RagPipeline:
             )
             return {"answer": reponse.model_dump(), "hits": [h.__dict__ for h in hits], "citations_rejetees": 0, "llm_appele": False}
 
-        user = formater_contexte(hits) + f"\n\nQuestion : {question}"
+        user = formater_contexte(hits) + (
+            f"\n\nQuestion : {question}\n\n"
+            "Rappel : si les passages répondent à la question, donne au moins une citation, "
+            "recopiée mot pour mot d'un passage. Sinon, mets hors_corpus à true."
+        )
+        sources = [h.source for h in hits]
         try:
             brute = ask_structured(
-                self.llm, RagAnswer, SYSTEM_RAG, user, reparer=reparer_brouillon
+                self.llm, RagAnswer, SYSTEM_RAG, user, reparer=reparer_brouillon,
+                # Relance après un oubli : une citation devient obligatoire, puis elle est vérifiée.
+                schemas=[schema_generation(sources), schema_generation(sources, citation_exigee=True)],
             )
         except APIError as err:
             raise RagGenerationError(

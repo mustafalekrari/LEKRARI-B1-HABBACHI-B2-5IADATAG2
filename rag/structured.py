@@ -39,20 +39,22 @@ def ask_structured(
     *,
     essais: int = 2,
     reparer: Reparation | None = None,
+    schemas: list[dict[str, Any]] | None = None,
 ) -> T:
     """Renvoie une instance validée de `schema`, ou lève la dernière erreur après `essais` tentatives.
 
     `reparer(objet, dernier_essai)` corrige la forme de l'objet avant la validation Pydantic.
+    `schemas` : schéma JSON envoyé au serveur à chaque essai (le dernier sert pour les suivants).
     """
-    schema_json = schema.model_json_schema()
+    schemas = schemas or [schema.model_json_schema()]
     system_complet = system + "\n\n" + CONSIGNE_FORMAT.format(
-        schema=json.dumps(schema_json, ensure_ascii=False)
+        schema=json.dumps(schemas[0], ensure_ascii=False)
     )
     message = user
     derniere_erreur: Exception | None = None
     for essai in range(1, essais + 1):
         # Le schéma est transmis au serveur : la génération elle-même est contrainte.
-        brut = llm.chat(system_complet, message, json_mode=schema_json)
+        brut = llm.chat(system_complet, message, json_mode=schemas[min(essai, len(schemas)) - 1])
         try:
             objet = extraire_objet(brut)
             if objet is None:

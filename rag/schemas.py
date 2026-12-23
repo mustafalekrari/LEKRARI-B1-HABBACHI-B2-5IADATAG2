@@ -30,6 +30,24 @@ class RagAnswer(BaseModel):
         return self
 
 
+def schema_generation(sources: list[str], citation_exigee: bool = False) -> dict[str, Any]:
+    """Schéma JSON envoyé au serveur pour contraindre la génération.
+
+    Pydantic déclare facultatif tout champ qui a une valeur par défaut : un petit modèle en
+    profite pour omettre `citations`. Ici tous les champs sont obligatoires, et la source ne
+    peut être que l'un des documents retrouvés.
+    """
+    schema = RagAnswer.model_json_schema()
+    citation = schema["$defs"]["Citation"]
+    for objet in (schema, citation):
+        objet["required"] = list(objet["properties"])
+    if sources:
+        citation["properties"]["source"]["enum"] = sorted(set(sources))
+    if citation_exigee:
+        schema["properties"]["citations"]["minItems"] = 1
+    return schema
+
+
 def _confiance(valeur: Any) -> float:
     """Ramène la confiance entre 0 et 1 ; une valeur illisible vaut 0 (jamais surestimée)."""
     try:

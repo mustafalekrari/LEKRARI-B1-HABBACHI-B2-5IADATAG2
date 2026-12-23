@@ -5,7 +5,12 @@ from types import SimpleNamespace
 import pytest
 from pydantic import ValidationError
 
-from rag.schemas import EXTRAIT_MAX, RagAnswer, reparer_brouillon
+from rag.schemas import (
+    EXTRAIT_MAX,
+    RagAnswer,
+    reparer_brouillon,
+    schema_generation,
+)
 
 CITATION = {"source": "TP7.md", "section": "S", "extrait": "ollama pull qwen2.5:3b"}
 
@@ -78,6 +83,25 @@ def test_json_entoure_de_texte_accepte_du_premier_coup():
     llm = FauxLLM(f"Voici :\n```json\n{json.dumps(brouillon())}\n```\nVoilà.")
     assert demander(llm).reponse == "Oui."
     assert llm.modes[0]["title"] == "RagAnswer"          # le schéma est transmis au serveur
+
+
+def test_schema_envoye_rend_les_citations_obligatoires():
+    schema = schema_generation(["b.md", "a.md", "a.md"])
+    assert set(schema["required"]) == {"reponse", "citations", "confiance", "hors_corpus"}
+    assert schema["$defs"]["Citation"]["properties"]["source"]["enum"] == ["a.md", "b.md"]
+    assert "minItems" not in schema["properties"]["citations"]      # l'abstention reste possible
+
+
+def test_citation_oubliee_exigee_a_la_relance():
+    pytest.importorskip("openai")
+    from rag.structured import ask_structured
+    llm = FauxLLM(json.dumps(brouillon(citations=[])), json.dumps(brouillon()))
+    r = ask_structured(
+        llm, RagAnswer, "s", "u", reparer=reparer_brouillon,
+        schemas=[schema_generation(["TP7.md"]), schema_generation(["TP7.md"], True)],
+    )
+    assert not r.hors_corpus and len(r.citations) == 1
+    assert llm.modes[1]["properties"]["citations"]["minItems"] == 1
 
 
 def test_relance_apres_un_json_coupe():
