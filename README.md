@@ -128,6 +128,16 @@ et [docs/TP7_MARCHE_A_SUIVRE.md](docs/TP7_MARCHE_A_SUIVRE.md); le
 python -m rag.eval --recherche
 ```
 
+## Docker et interface du RAG
+
+```powershell
+docker compose up -d --build --wait
+python scripts/smoke_test.py
+```
+
+Mode d'emploi complet, interface Streamlit du RAG et correction de l'erreur 502 :
+[docs/docker-et-rag.md](docs/docker-et-rag.md).
+
 ## Membres du binôme
 
 | Rôle | Nom | Identifiant GitHub | Courriel | Contribution |
