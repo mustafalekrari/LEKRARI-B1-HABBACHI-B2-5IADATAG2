@@ -28,6 +28,13 @@ class AskResponse(BaseModel):
     latence_s: float | None = None
 
 
+class IngestRequest(BaseModel):
+    vider: bool = Field(
+        default=False,
+        description="Efface l'index avant d'ingérer (après un retrait de document)",
+    )
+
+
 def get_rag(request: Request) -> Any:
     rag = getattr(request.app.state, "rag", None)
     if rag is not None:
@@ -83,9 +90,14 @@ def ask(req: AskRequest, request: Request) -> AskResponse:
 
 
 @router.post("/ingest")
-def ingest(request: Request) -> dict[str, Any]:
+def ingest(
+    request: Request, req: IngestRequest | None = None
+) -> dict[str, Any]:
     from rag.ingest import ingerer
     rag = get_rag(request)
+    if req is not None and req.vider:
+        from rag.ingest import vider_index
+        vider_index(rag.retriever.col)
     bilan = ingerer(col=rag.retriever.col, emb=rag.retriever.emb)
     return {"fichiers": bilan, "total": rag.retriever.col.count()}
 

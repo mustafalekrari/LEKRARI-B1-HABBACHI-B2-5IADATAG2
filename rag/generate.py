@@ -11,7 +11,7 @@ from llm.client import LLMClient
 from rag.errors import RagGenerationError
 from rag.prompts import SYSTEM_RAG
 from rag.retrieve import Hit, Retriever
-from rag.schemas import Citation, RagAnswer
+from rag.schemas import Citation, RagAnswer, reparer_brouillon
 from rag.structured import ask_structured
 
 SEUIL_PERTINENCE = float(os.getenv("RAG_SEUIL", "0.55"))
@@ -70,7 +70,9 @@ class RagPipeline:
 
         user = formater_contexte(hits) + f"\n\nQuestion : {question}"
         try:
-            brute = ask_structured(self.llm, RagAnswer, SYSTEM_RAG, user)
+            brute = ask_structured(
+                self.llm, RagAnswer, SYSTEM_RAG, user, reparer=reparer_brouillon
+            )
         except APIError as err:
             raise RagGenerationError(
                 f"Impossible d'interroger « {self.llm.config.model} ». "
