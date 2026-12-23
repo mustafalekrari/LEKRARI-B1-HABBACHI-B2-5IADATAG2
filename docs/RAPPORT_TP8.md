@@ -2,9 +2,9 @@
 
 Auteur : Mustapha LEKRARI (dépôt individuel, base réalisée en binôme avec Yazid HABBACHI)
 
-> Les sorties ci-dessous viennent d'une exécution de vérification faite par l'assistant IA Claude,
-> sous Linux et sans Docker, avec les versions du kit (KFP 2.18.3, pandas 3.1.2, scikit-learn 1.10.0).
-> À remplacer par les sorties et les durées relevées sur mon poste.
+> Mesures relevées le 23 décembre 2026 sur macOS, dans le conteneur `tp8-kfp` (KFP 2.18.3).
+> La sortie du T3 (pipeline du kit, avant l'ajout de `signaler_refus`) et le décompte de `pipeline.yaml`
+> viennent d'une vérification faite avec l'assistant IA Claude, qui a aussi aidé à écrire le code et ce rapport.
 
 ## T1 : sortie du pipeline au seuil 0,80
 
@@ -60,9 +60,12 @@ non nul, qui arrêtait la chaîne.
 
 | Lancement | Durée | Étapes exécutées |
 | --- | --- | --- |
-| Premier, avec `--cache` | à relever | Toutes |
-| Deuxième, rien n'a changé | à relever | Aucune : les résultats viennent du cache |
-| Troisième, `ngram_max = 4` ajouté | à relever | Le nouvel essai, puis `choisir` et `promouvoir` |
+| Premier, avec `--cache` | 3,6 s | Toutes |
+| Deuxième, rien n'a changé | 0,0 s (moins de 0,05 s) | Aucune : les résultats viennent du cache |
+| Troisième, `ngram_max = 4` ajouté | 1,2 s | Le nouvel essai, puis `choisir` et `promouvoir` |
+
+Ces durées, affichées par `lancer.py`, ne comptent pas le démarrage du conteneur. Sans cache, le
+pipeline à quatre essais prend 4,1 s (seuil 0,85).
 
 Une étape est réutilisée si son code et ses entrées n'ont pas changé. Ajouter un essai modifie la liste
 des scores reçue par `choisir`, qui est donc relancé, ainsi que `promouvoir`. Le quatrième essai donne
@@ -85,6 +88,17 @@ def signaler_refus(f1: float, seuil: float):
 | --- | --- |
 | 0,85 | `Refus : F1 = 0.8445, sous le seuil 0.85` |
 | 0,80 | `Modèle promu (F1 = 0.8445)` |
+
+Extrait de la sortie à 0,85 :
+
+```text
+Meilleur F1 : 0.8445
+Skipping conditional task condition-4 (condition evaluated to False)
+Refus : F1 = 0.8445, sous le seuil 0.85
+Task 'signaler-refus' finished with status SUCCESS
+Pipeline 'sentiment-app' finished with status SUCCESS
+Durée : 4.1 s (seuil 0.85, cache inactif)
+```
 
 Les deux messages ne s'affichent jamais ensemble : `dsl.Else` compile la condition inverse.
 Après recompilation, `pipeline.yaml` contient cinq lignes `image:` et deux lignes `condition:`.
